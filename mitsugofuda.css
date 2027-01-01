@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --paper: #faf8f0;
+  --ink: #173f35;
+  --body: #314d44;
+  --line: #d2dace;
+  --link: #12624d;
+  --panel: #e7efda;
+  --accent: #c05a32;
+  font: 100%/1.85 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background: var(--paper);
+  color: var(--body);
+}
+@supports (font: -apple-system-body) {
+  :root { font: -apple-system-body; line-height: 1.85; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b1019;
+    --ink: #fff5d6;
+    --body: #e1e2d9;
+    --line: #445451;
+    --link: #ffdf9c;
+    --panel: #0d3032;
+    --accent: #f3ad62;
+  }
+}
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 0 clamp(1.1rem, 5vw, 3rem) 2rem;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+header img { border-radius: 23%; }
+h1, h2, summary { color: var(--ink); line-height: 1.5; }
+h1 { font-size: clamp(1.5rem, 6.7vw, 2.1rem); margin: 1.1em 0 .7em; }
+h2 { font-size: 1.16rem; margin: 0 0 .55rem; }
+section { margin: 1.8rem 0; }
+p { margin: .65rem 0 0; }
+a { color: var(--link); text-underline-offset: .23em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.intro { border-left: 4px solid var(--accent); padding-left: 1rem; }
+.contact { background: var(--panel); border-radius: 1rem; padding: 1.15rem 1.3rem; }
+.contact:first-of-type { margin-top: 0; }
+.contact h2 { margin: 0; font-size: 1rem; }
+.contact a { display: inline-block; padding: .45rem 0; font-weight: 650; }
+details { border-top: 1px solid var(--line); }
+summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 600;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--link); font-size: 1.3rem; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details[open] { padding-bottom: 1rem; }
+details p:first-of-type { margin-top: 0; }
+footer { border-top: 1px solid var(--line); padding-top: 1rem; }
+footer a { display: inline-block; padding: .5rem 0; }
+.date { font-size: .9rem; }
